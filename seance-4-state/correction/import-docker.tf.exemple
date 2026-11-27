@@ -1,0 +1,14 @@
+# À copier dans un dossier avec le provider Docker (voir séance 2),
+# après : docker run -d --name existant nginx:alpine
+# L'id se lit avec : docker inspect -f '{{.Id}}' existant
+
+import {
+  to = docker_container.existant
+  id = "REMPLACER_PAR_L_ID_DU_CONTENEUR"
+}
+
+resource "docker_container" "existant" {
+  name  = "existant"
+  image = "sha256:REMPLACER_PAR_L_ID_DE_L_IMAGE"
+}
+# Après l'import, `terraform plan` montre les écarts : ajuste le code jusqu'à "No changes".
